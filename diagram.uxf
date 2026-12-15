@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>5</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2150</x>
+      <y>305</y>
+      <w>180</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin::Simulation
+--
+-parameters: SimulationParameters
+-map: WorldMap
+-animalManager: AnimalManager
+-statistics: Statistics
+--
++Simulation()
++init(): void
++run(): void
+--
+Responsibilities
+-- handles all stages of simulation</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>700</x>
+      <y>35</y>
+      <w>175</w>
+      <h>145</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::Orientation
+--
+NORTH(0)
+NORTH_EAST(1)
+EAST(2)
+SOUTH_EAST(3)
+SOUTH(4)
+SOUTH_WEST(5)
+WEST(6)
+NORTH_WEST(7)
+--
+-ORIENTATION_COUNT: int = 8 {readOnly}
+-directionId: int
+--
++rotate(multiplier45: int): void
++toMoveVector(): Vector2D
+--
+Responsibilities
+-- stores all possible orientations and handles
+rotation
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2440</x>
+      <y>555</y>
+      <w>155</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>agh.OOP.DarwinWorld.model.utils::Vector2D
+--
+-x: Int
+-y: Int
+--
++add(other: Vector2D): Vector2D
++subtract(other: Vector2D): Vector2D
++upperRight(other: Vector2D): Vector2D
++lowerLeft(other: Vector2D): Vector2D
++opposite(): Vector2D
+--
+Responsibilities
+-- expresses position on 2D grid
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>500</x>
+      <y>325</y>
+      <w>415</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::Animal
+--
+-id: UUID
+-energy: int
+-genes: GenePool
+-position: Vector2D
+-color: Color
+-influencerData: Animal.AnimalInfluencer
+-animalChangeListeners: List&lt;AnimalChangeListener&gt;
+-state: AnimalState
+-lifeLength: int
+--
++Animal(initialPosition: Vector2D, statistics: Statistics, color: Color)
++Animal(id: UUID, initialPosition: Vector2D, statistics: Statistics, color: Color)
++updatePosition(validator: MoveValidator): void
++eat(): void
++shouldDie(): boolean
++die(): void
++registerInfluenced(influenced: Animal)
+-rotate(): void
+-move(): boolean
+#clearInfluencerStatus(): void
+--
+Responsibilities
+-- represents an Animal with all needed fields</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1310</x>
+      <y>455</y>
+      <w>245</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::InfluenceManager
+--
+-parameters: InfluenceParameters
+-currentInfluencers: Set&lt;Animal&gt;
+--
++InfluenceManager(parameters: InfluenceParameters)
++updateInfluencers(allAnimals: Set&lt;Animal&gt;): void
++updateInfluence(allAnimals: Set&lt;Animal&gt;): void
+--
+Responsibilities:
+-- is delegated by AnimalManager to handle influence mechanism.
+-- works only if influenceVariantActive is true
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1320</x>
+      <y>200</y>
+      <w>365</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::AnimalManager
+--
+-map: worldMap
+-positionLookup: HashMap&lt;Animal, Vector2D&gt;
+-influenceManager: InfluenceManager
+-deathListeners: List&lt;AnimalDeathListener&gt;
+-potentialReproductionQueue: Queue&lt;Cell&gt;
+-potentialEatingConflictQueue: Queue&lt;Cell&gt; 
+--
++AnimalManager(map: WorldMap, animals: HashMap&lt;Animal, Vector2D&gt;, shouldUpdateInfluence: boolean)
++removeDeadAnimals(): void
++updateAnimals(): void
++registerAnimalDeathListener(listener: AnimalDeathListerner): void
+--
+Responsibilities:
+-- placing animals onto map
+-- updating animals
+-- keeping track of animal movemenets including influence system
+-- updating map state </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>15</x>
+      <y>155</y>
+      <w>155</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model.utils::ColorPool
+--
+-possibleColors: List&lt;Color&gt;
+--
++ColorPool()
++useRandomColor(): Color
++returnToPool(color: Color): void
+--
+Responsibilities
+-- storing and popping possible Color objects</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1585</x>
+      <y>450</y>
+      <w>200</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Record&gt;&gt;
+agh.oop.darwin.model.parameters::InfluenceParameters
+--
+-popularityThreshold: int
+-influenceRadius: int
+-subscribeProbability: float
+-trendSensibility: int
+-provisionValue: int
+-influenceVariantActive: boolean
+--
++verify(): boolean
+--
+Responsibilities:
+- stores all parameters of influence mechanism</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1025</x>
+      <y>600</y>
+      <w>185</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::AnimalDeathListener
+--
++notifyDead(animal: Animal): void
+--
+Responsibilities
+-- notifies of animal death</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1120</x>
+      <y>540</y>
+      <w>280</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;120.0;540.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1505</x>
+      <y>620</y>
+      <w>310</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::InfluencedListener
+--
+notifyMove(orientation: Orientation)
+notifyNoLongerInfluencer()
+--
+Responsibilities:
+-- notifies about movement of influencer so that follower Animal can copy
+-- notifies about being no longer influencer to disconnect followers and update Statistics</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1235</x>
+      <y>615</y>
+      <w>250</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::InfluencerListener
+--
++notifySuccessfullProductPlacement(infuencer: Animal): void
+--
+Responsibilities
+-- notifies the influencer about movement so that it can gain energy</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2655</x>
+      <y>165</y>
+      <w>255</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::WorldMap
+--
+-parameters: MapParameters
+-cells: Cell[][] //Cell[WIDTH][HEIGHT]
+-plantPositionGenerator: PlantPositionGenerator
+-mapChangeListeners: List&lt;MapChangeListener&gt;
+-reproductionOpportunityListener: ReproductionOpportunityListener
+--
+#WorldMap(parameters: MapParameters)
++placeAnimal(animal: Animal, position: Vector2D)
++reallocateAnimal(oldPosition: Vector2D, newPosition: Vector2D)
++trySpawnNewDailyPlants(): void
+#trySpawnPlants(quantity: int): void
+--
+Responsibilities
+-- handles map logic
+-- spawns plants and places animals</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3015</x>
+      <y>105</y>
+      <w>210</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Record&gt;&gt;
+agh.oop.darwin.model.parameters::MapParameters
+--
+-bounds: Vector2D
+-startPlantsCount: int
+-plantsPerDay: int
+-startAnimalCount: int
+--
++verify(): boolean
+--
+Responsibilities:
+- stores all parameters of map</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2155</x>
+      <y>10</y>
+      <w>215</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Record&gt;&gt;
+agh.oop.darwin.model.parameters::SimulationParameters
+--
+-startEnergy: int
+-energyReplenishedByEating: int
+-energyUsedToLive: int
+-energyNeededToReproduce: int
+-energyUsedToReproduce: int
+-minMutations: int
+-maxMutations: int
+-genomLength: int
+--
++verify(): boolean
+--
+Responsibilities:
+-- stores all parameters of simulation</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2065</x>
+      <y>1075</y>
+      <w>230</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::MapChangeListener
+--
++notifyMapChanged(emptyCells: int, plantCount: int): void
+--
+Responsibilities:
+-- notifies about map changes used to redraw and update statistics</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1465</x>
+      <y>800</y>
+      <w>220</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::AnimalChangeListener
+--
+notifyBorn(parent1: Animal, parent2: Animal)
+notifyEnergyChanged(oldEnergy: int, newEnergy: int)
+--
+Responsibilities:
+-- notifies about changes of animal - used to collect statistics</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1775</x>
+      <y>1070</y>
+      <w>245</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::GenePoolListener
+--
++tryRegisterNewGenePool(pool: GenePool): void
++unlinkGenePool(pool: GenePool): void
+--
+Responsibilities
+-- notifies listener about new GenePool usage and allows to count usages</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2695</x>
+      <y>30</y>
+      <w>190</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::StandardWorldMapGenerator
+--
+-WorldMapGenerator()
+_+buildMap(parameters: MapParameters): WorldMap_
+--
+Responsibilities:
+-- constructs WorldMap accordingly to given parameters</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2635</x>
+      <y>370</y>
+      <w>235</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::Cell
+--
+-hasPlant: boolean
+-isJungle: boolean
+-animals: Set&lt;Animal&gt; //PriorityQueue? or both?
+--
++Cell()
++placeAnimal(animal: Animal): void
++removeAnimal(animal: Animal): void
++hasMultipleAnimal(): int
+--
+Responsibilities:
+-- describes single cell of 2D grid and allows easy draw of entities</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>305</y>
+      <w>390</w>
+      <h>65</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model::AnimalReproducer
+--
+-AnimalReproducer
+_+canReproduce(parent1: Animal, parent2: Animal, energyToReproduce: int): boolean_
+_+reproduce(parent1: Animal, parent2: Animal, energyToReproduce: int, parameters: SimulationParameters): Animal_
+--
+Responsibilities:
+-- answering the question whether two animals can reproduce (just energy check)
+-- creating offspring</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>985</x>
+      <y>55</y>
+      <w>450</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::AnimalReproduceOpportunityListener
+--
+notifyPotentialReproductionOpportunity(potentialParent1: Animal, potentialParent2: Animal): void
+--
+Responsibilities:
+-- notifies listener about potential reproduce opportunity in order to avoid having to look at each pair of animals or iterate over all cells</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>395</x>
+      <y>55</y>
+      <w>240</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin.model.GenePool
+--
+-genes: List&lt;int&gt;
+-genePointer: int
+-listeners: List&lt;GenePoolListener&gt;
+--
++GenePool(size: int)
++pullNextGene(): int
++dieOut(): void
+_+mix(pool1: GenePool, pool2: GenePool, cutPercentage: int): GenePool_
+_+mutate(pool: GenePool, mutationCount: int): GenePool_
+--
+Responsibilities:
+-- handles gene generation, choice, notifications
+-- allows to mix and mutate used while creating offspring</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2110</x>
+      <y>755</y>
+      <w>335</w>
+      <h>145</h>
+    </coordinates>
+    <panel_attributes>agh.oop.darwin::Statistics
+--
+-allAnimalsCount: int
+-allPlantsCount: int
+-allEmptyCellsCount: int
+-popularGenotypes: Map&lt;GenePool, int&gt;
+-livingAnimalsCount: int
+-averageEnergy: float
+-deathAnimalsCount: int
+-averageLifeLength: float
+-averageChildrenCountMap: Map&lt;Animal, int&gt;
+-followersOfInfluencer: Map&lt;Animal, int&gt;
+-largestInfluencer: Animal
+--
++Statistics()
++init(simulationParameters:SimulationParameters, mapParameters: MapParameters)
+--
+Responsibilities:
+-- collects and updates statistics which will be displayed</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1480</x>
+      <y>540</y>
+      <w>110</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>200.0;160.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1550</x>
+      <y>495</y>
+      <w>45</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>70.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1425</x>
+      <y>345</y>
+      <w>65</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;220.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1250</x>
+      <y>100</y>
+      <w>265</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;510.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1505</x>
+      <y>55</y>
+      <w>225</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::AnimalEatingConflictListener
+--
+notifyPotentialEatingConflict(cell: Cell): void
+--
+Responsibilities:
+-- notifies about potential eating conflict in cell justifying sorting</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1515</x>
+      <y>100</y>
+      <w>105</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>190.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1920</x>
+      <y>895</y>
+      <w>290</w>
+      <h>185</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;350.0;560.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1380</x>
+      <y>540</y>
+      <w>105</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;150.0;190.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>385</x>
+      <y>345</y>
+      <w>125</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>230.0;140.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2765</x>
+      <y>75</y>
+      <w>25</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;180.0;30.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1680</x>
+      <y>825</y>
+      <w>440</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;860.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>165</x>
+      <y>205</y>
+      <w>535</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;1050.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>450</x>
+      <y>160</y>
+      <w>255</w>
+      <h>175</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;490.0;330.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2185</x>
+      <y>395</y>
+      <w>65</w>
+      <h>370</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;720.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1680</x>
+      <y>265</y>
+      <w>480</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;940.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>285</y>
+      <w>420</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;240.0;820.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2235</x>
+      <y>125</y>
+      <w>25</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>30.0;10.0;10.0;360.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2160</x>
+      <y>895</y>
+      <w>55</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;360.0;90.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2905</x>
+      <y>155</y>
+      <w>120</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>220.0;10.0;10.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2680</x>
+      <y>290</y>
+      <w>80</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;160.0;140.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2325</x>
+      <y>250</y>
+      <w>340</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>660.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>645</y>
+      <w>465</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;910.0;310.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1570</x>
+      <y>685</y>
+      <w>550</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;1080.0;260.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>410</y>
+      <w>410</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;800.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2200</x>
+      <y>895</y>
+      <w>205</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>390.0;360.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2320</x>
+      <y>1075</y>
+      <w>205</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::InfluencedListener
+--
++notifyInfluenced(by: Animal): void
+--
+Responsibilities
+-- notifies about animal being influenced to increase statistics</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>725</x>
+      <y>175</y>
+      <w>70</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;300.0;120.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>365</x>
+      <y>0</y>
+      <w>170</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::GenePoolListener</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>435</x>
+      <y>15</y>
+      <w>30</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>20.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1125</x>
+      <y>210</y>
+      <w>185</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.listener::AnimalDeathListener
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>225</y>
+      <w>120</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>220.0;70.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>145</x>
+      <y>430</y>
+      <w>190</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::AnimalChangeListener</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>330</x>
+      <y>435</y>
+      <w>180</w>
+      <h>25</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>340.0;20.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>195</x>
+      <y>500</y>
+      <w>180</w>
+      <h>25</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::InfluencedListener</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>370</x>
+      <y>460</y>
+      <w>140</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>260.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3030</x>
+      <y>260</y>
+      <w>185</w>
+      <h>25</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model.listener::MapChangeListener
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2905</x>
+      <y>255</y>
+      <w>135</w>
+      <h>25</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>10.0;10.0;250.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>650</x>
+      <y>510</y>
+      <w>15</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>610</y>
+      <w>190</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Record&gt;&gt;
+_agh.oop.darwin.model::Animal.AnimalInfluencer_
+--
+-influencerColor: Color
+-followers: List&lt;InfluenceListener&gt;
+-influencedListeners: List&lt;InfluencedListener&gt;
+-currentInfluencer: InfluencerListener
+-storedInfluencerMove: int
+-isInfluencer: boolean
+--
+Responsibilities
+-- group influence-related fields
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2925</x>
+      <y>395</y>
+      <w>225</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+agh.oop.darwin.model::MoveValidator
+--
++canMove(from: Vector2D, to: Vector2D): boolean
+--
+Responsibilities:
+-- check whether animal can move or should reflect and then move</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2775</x>
+      <y>290</y>
+      <w>205</w>
+      <h>115</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>390.0;210.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>875</x>
+      <y>510</y>
+      <w>15</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>815</x>
+      <y>610</y>
+      <w>150</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Enum&gt;&gt;
+agh.oop.darwin.model::AnimalState
+--
+ALIVE
+DEAD
+--
+Responsibilities:
+-- describes two possible states of an Animal</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>
